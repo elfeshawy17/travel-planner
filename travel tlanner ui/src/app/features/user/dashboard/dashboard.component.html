@@ -1,0 +1,68 @@
+<div class="container mt-4">
+  <div class="row mb-4">
+    <div class="col-12">
+      <h1 class="mb-4">Travel Destinations</h1>
+
+      <!-- Search Bar -->
+      <div class="input-group mb-3">
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Search destinations..."
+          [(ngModel)]="searchQuery"
+          (ngModelChange)="onSearchChange()"
+        />
+        <button class="btn btn-outline-secondary" type="button" (click)="onSearchChange()">
+          Search
+        </button>
+      </div>
+
+      <!-- View Mode Toggle -->
+      <div class="btn-group mb-3" role="group" aria-label="View mode toggle">
+        <input
+          type="radio"
+          class="btn-check"
+          name="viewMode"
+          id="browseMode"
+          [checked]="viewMode === 'browse'"
+          (change)="setViewMode('browse')"
+        />
+        <label class="btn btn-outline-primary" for="browseMode">Browse All</label>
+
+        <input
+          type="radio"
+          class="btn-check"
+          name="viewMode"
+          id="wishlistMode"
+          [checked]="viewMode === 'wishlist'"
+          (change)="setViewMode('wishlist')"
+        />
+        <label class="btn btn-outline-primary" for="wishlistMode">My Wishlist</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Destinations Grid -->
+  <div class="row row-cols-1 row-cols-md-3 g-4">
+    @for (destination of displayedDestinations; track destination.id) {
+      <div class="col">
+        <app-destination-card
+          [data]="destination"
+          [showAddButton]="viewMode === 'browse'"
+          (addToWishlist)="handleWishlistAction($event)"
+        ></app-destination-card>
+      </div>
+    }
+  </div>
+
+  <!-- Empty State -->
+  @if (displayedDestinations.length === 0) {
+    <div class="row">
+      <div class="col-12 text-center py-5">
+        <p class="text-muted">
+          {{ viewMode === 'browse' ? 'No destinations found.' : 'Your wishlist is empty.' }}
+        </p>
+      </div>
+    </div>
+  }
+</div>
